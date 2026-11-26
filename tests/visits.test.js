@@ -78,12 +78,16 @@ test('two tabs sharing Web Locks and storage submit one new-visitor event', asyn
   assert.equal(second.instagramVisitor, false);
 });
 
-test('the public instrument entry is the only tracked page and privacy signals opt out', async () => {
-  for (const href of ['http://localhost:4173/', 'https://example.com/', site + 'stats/', 'https://erist.github.io/another-project/']) {
+test('only the instrument entries on the two production hosts are counted', async () => {
+  const cloudflareSite = 'https://zelda-oot.mahimahi.dev/';
+  for (const href of ['http://localhost:4173/', 'https://example.com/', site + 'stats/', cloudflareSite + 'ocarina-of-time-web/', 'https://erist.github.io/']) {
     assert.equal(await count(page({ href })), undefined);
   }
-  for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
-    assert.equal(await count(page({ navigator })), undefined);
+  for (const href of [site, cloudflareSite]) {
+    assert.equal((await count(page({ href: href + '?utm_source=instagram' }))).instagramView, true);
+    assert.equal((await count(page({ href: href + 'index.html' }))).view, true);
+    for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+      assert.equal(await count(page({ href, navigator })), undefined);
+    }
   }
-  assert.equal((await count(page({ href: site + 'index.html' }))).view, true);
 });

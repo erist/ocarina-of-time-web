@@ -1,5 +1,7 @@
-const origin = 'https://erist.github.io';
-const sitePath = '/ocarina-of-time-web/';
+const sitePaths = new Map([
+  ['https://erist.github.io', '/ocarina-of-time-web/'],
+  ['https://zelda-oot.mahimahi.dev', '/'],
+]);
 const storageKey = 'ocarina-of-time-web:visits:v1';
 const sessionLength = 30 * 60 * 1000;
 const countedPages = new WeakMap();
@@ -65,7 +67,8 @@ async function recordVisit(send, browser, url) {
 export function startVisitTracking(send, browser = window) {
   const { document, navigator } = browser;
   const url = new URL(browser.location.href);
-  if (url.origin !== origin || ![sitePath, sitePath + 'index.html'].includes(url.pathname)) return Promise.resolve(false);
+  const sitePath = sitePaths.get(url.origin);
+  if (!sitePath || ![sitePath, sitePath + 'index.html'].includes(url.pathname)) return Promise.resolve(false);
   if (navigator.globalPrivacyControl || ['1', 'yes'].includes(navigator.doNotTrack || browser.doNotTrack)) return Promise.resolve(false);
   if (countedPages.has(document)) return countedPages.get(document);
   const task = (async () => {

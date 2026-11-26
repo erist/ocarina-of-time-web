@@ -2,9 +2,7 @@
 
 휴대폰 스피커로 오카리나 선율을 연주하는 비공식 팬 웹앱. Nintendo/HORI와 제휴하지 않습니다.
 
-배포 주소: https://erist.github.io/ocarina-of-time-web/
-
-사용자 승인에 따라 `erist/ocarina-of-time-web` 공개 저장소와 무료 GitHub Pages로 운영합니다.
+[zelda-oot.mahimahi.dev에서 연주하기](https://zelda-oot.mahimahi.dev/) · [GitHub Pages에서 연주하기](https://erist.github.io/ocarina-of-time-web/)
 
 ## 제공 기능
 
@@ -55,6 +53,8 @@ npm run build
 
 GitHub Pages는 `gh-pages` 브랜치 루트를 제공합니다. 수정 후 테스트하고 `app/`의 새 상태를 해당 브랜치로 배포합니다.
 
+Cloudflare Pages의 `zelda-oot` 프로젝트는 `main` 브랜치에 푸시할 때마다 `npm run build`를 실행하고 `dist/`를 `zelda-oot.mahimahi.dev`에 배포합니다.
+
 근거: [자료 출처와 검증 한계](docs/sources.md).
 
 ## 모바일 설정과 방문 통계
@@ -69,7 +69,9 @@ GitHub Pages는 `gh-pages` 브랜치 루트를 제공합니다. 수정 후 테�
 | 방문 횟수 | `visits` | `instagramVisits` |
 | 방문한 브라우저 수 (추정) | `visitors` | `instagramVisitors` |
 
-인스타그램 프로필과 스토리에는 [인스타그램 공유용 링크](https://erist.github.io/ocarina-of-time-web/?utm_source=instagram&utm_medium=social)를 사용하세요. 일반 주소에서도 브라우저가 인스타그램 출처를 전달하면 집계합니다. 공유용 링크를 다른 곳에 다시 올려도 해당 링크는 인스타그램 유입으로 기록됩니다.
+두 배포 주소의 방문은 같은 통계에 합산합니다. 방문 기록은 도메인별로 저장하므로 같은 브라우저로 두 주소를 모두 열면 방문자 수에 두 번 집계될 수 있습니다.
+
+인스타그램 프로필과 스토리에는 [인스타그램 공유용 링크](https://zelda-oot.mahimahi.dev/?utm_source=instagram&utm_medium=social)를 사용하세요. 일반 주소에서도 브라우저가 인스타그램 출처를 전달하면 집계합니다. 공유용 링크를 다른 곳에 다시 올려도 해당 링크는 인스타그램 유입으로 기록됩니다.
 
 같은 브라우저에서 30분 이내에 다시 열면 한 번의 방문으로 묶습니다. 인스타그램 유입 여부가 바뀌면 새 방문으로 셉니다. 기기·브라우저를 바꾸거나 저장 정보를 지우면 새 방문자로 집계될 수 있습니다. 브라우저에는 이전 방문 여부와 마지막 방문 시각을 저장하고 서버에는 합계만 더합니다. 브라우저에서 추적 거부 또는 GPC를 설정하면 집계에서 제외합니다.
 
