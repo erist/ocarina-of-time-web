@@ -53,7 +53,7 @@ npm run build
 
 GitHub Pages는 `gh-pages` 브랜치 루트를 제공합니다. 수정 후 테스트하고 `app/`의 새 상태를 해당 브랜치로 배포합니다.
 
-Cloudflare Pages의 `zelda-oot` 프로젝트는 `main` 브랜치에 푸시할 때마다 `npm run build`를 실행하고 `dist/`를 `zelda-oot.mahimahi.dev`에 배포합니다.
+`main` 브랜치에 푸시하면 GitHub Actions가 `CLOUDFLARE_PAGES_DEPLOY_HOOK` 시크릿으로 배포를 요청합니다. Cloudflare Pages의 `zelda-oot` 프로젝트가 `npm run build`를 실행하고 `dist/`를 `zelda-oot.mahimahi.dev`에 배포합니다.
 
 근거: [자료 출처와 검증 한계](docs/sources.md).
 
